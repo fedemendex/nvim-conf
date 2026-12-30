@@ -115,6 +115,7 @@ Install the files with this structure:
 │       ├── breakpoint_click.lua
 │       ├── debug_toolbar.lua
 │       ├── init.lua
+│       ├── link_click.lua
 │       ├── packer.lua
 │       ├── pre_launch_task.lua
 │       ├── remap.lua
@@ -674,6 +675,8 @@ Formatting still runs; only the code actions are skipped.
 | Visual | `Space g h r` | Discard the selected lines |
 | Normal | `Space t e r` | Toggle the bottom terminal |
 | Terminal | `Esc` | Leave terminal-input mode |
+| Terminal | Click or `Cmd`-click a file path | Open the file in the editor window |
+| Normal/Terminal | `Option`-click a file path or URL | Open the file in the editor window, or the URL in the browser |
 | Normal | `Space q q` | Save every buffer, close the terminals, and quit |
 
 The Gitsigns mappings are buffer-local and only exist in files tracked by
@@ -707,6 +710,14 @@ the Neovim window height. It is not opened at startup and is not restored with
 a session; running a test opens it on demand. `Ctrl-k` moves into the editor
 and `Ctrl-j` moves back into the terminal, from terminal-input mode as well as
 terminal-normal mode; press `i` to resume typing in it.
+
+Clicking a path such as `lua/quiddam/set.lua:12` in terminal-input mode opens
+it at that line. Terminals do not report `Cmd` with mouse clicks, so `Cmd`-click
+and a plain click are the same thing here. Clicks on anything else go to the
+program running in the terminal. Paths containing spaces, or wrapped over two
+lines, are not recognised. In Ghostty, `Cmd-Shift`-click opens a URL in any
+mode without going through Neovim. None of this is loaded under VS Code, which
+handles its own terminal links.
 
 ## Sessions
 
