@@ -7,3 +7,8 @@ require("quiddam.remap")
 require("quiddam.vscode_debug")
 require("quiddam.packer")
 require("quiddam.set")
+
+-- VS Code handles its own terminal links.
+if not vim.g.vscode then
+    require("quiddam.link_click")
+end
